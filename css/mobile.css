@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Mobile e toque — carrega depois de style.css, efeitos.css e rodape.css.
+   Regras: nada rola na horizontal, alvos de toque ≥ 44px, sem efeitos que
+   dependem de mouse no celular, menu e simulador pensados para o polegar.
+   ========================================================================== */
+:root{--topo-h:64px;--alvo:48px;--alvo-min:44px;
+ --pad-x:max(var(--gut),calc((100% - var(--wrap))/2),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@supports not (overflow:clip){html{overflow-x:hidden}}
+a,button,label,input,select,summary,.chip,.op{touch-action:manipulation}
+a,button,.chip,.btn{-webkit-tap-highlight-color:transparent}
+iframe{max-width:100%}
+/* "Pular para o conteúdo" fora da tela sem empurrar a largura da página */
+.skip{left:8px;top:-120px;z-index:99}.skip:focus{top:8px}
+html.sem-rolagem{overflow:hidden}
+.lightbox{overscroll-behavior:contain}
+
+/* ---------- Cabeçalho e menu (hambúrguer até 1199px) ---------- */
+@media (max-width:1199px){
+ .menu-btn{display:grid;place-content:center;gap:5px;width:var(--alvo);height:var(--alvo);padding:0;margin-right:-.5rem}
+ .menu-btn span{display:block;width:26px;height:3px;background:var(--aco);transition:translate .25s var(--ease),rotate .25s var(--ease),opacity .2s,background .2s}
+ .menu-btn[aria-expanded=true] span:nth-child(1){translate:0 8px;rotate:45deg;background:var(--amarelo)}
+ .menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
+ .menu-btn[aria-expanded=true] span:nth-child(3){translate:0 -8px;rotate:-45deg;background:var(--amarelo)}
+ .nav{background:#0b0c0d;max-height:calc(100vh - var(--topo-h));max-height:calc(100dvh - var(--topo-h));overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(1.4rem + env(safe-area-inset-bottom,0px))}
+ .nav a:not(.btn){display:flex;align-items:center;min-height:var(--alvo);padding:.4rem 0;border-bottom:1px solid rgba(43,47,51,.7);font-size:.9rem}
+ .nav a:not(.btn)::after{display:none}
+ .nav a.btn{display:flex;align-items:center;justify-content:center;min-height:var(--alvo);margin-top:.9rem}
+}
+@media (max-width:380px){
+ .topo{gap:.4rem}
+ .marca{font-size:1.6rem;column-gap:.5rem}
+ .marca::before{width:30px;height:30px}
+ .marca small{font-size:.62rem;letter-spacing:.07em}
+}
+
+/* ---------- Alvos de toque confortáveis ---------- */
+.marca{min-height:var(--alvo-min)}
+.chip{min-height:var(--alvo-min)}
+.btn-sm{display:inline-flex;align-items:center;justify-content:center;min-height:46px}
+.shot-abrir{width:var(--alvo-min);height:var(--alvo-min)}
+.op span{min-height:var(--alvo-min)}
+.som-op{min-height:var(--alvo);padding:.3rem 0}
+.som-op input{width:24px;height:24px;transform:none;flex:none}
+input,select,textarea{min-height:var(--alvo)}
+input[type=file]{padding:.7rem}
+#sim-rev{min-height:56px;display:inline-flex;align-items:center;justify-content:center;-webkit-touch-callout:none}
+.comp input{touch-action:pan-y}
+@media (max-width:599px){
+ .filtros .chip{flex:1 1 auto;justify-content:center}
+ .fab{width:56px;height:56px;right:max(.9rem,env(safe-area-inset-right,0px))}.fab svg{width:30px;height:30px}
+}
+.fab{right:max(1rem,env(safe-area-inset-right,0px))}
+.fab.some{opacity:0!important;transform:translateY(24px) scale(.8)!important;pointer-events:none!important;animation:none!important}
+
+/* ---------- Telas pequenas: conteúdo sem estourar a caixa ---------- */
+@media (max-width:479px){
+ .ico{padding:1.6rem 1rem}.ico svg{width:56px;height:56px}
+ .ico .nw,.ico-wa span{white-space:normal}
+}
+@media (max-width:420px){
+ .pc-b{padding:1.1rem 1rem 1.2rem}
+ .m{grid-template-columns:6.1rem minmax(0,1fr) 1.5rem;gap:.5rem}
+ .pc dl div{grid-template-columns:6rem minmax(0,1fr);gap:.6rem}
+ .stat{padding-inline:.8rem}
+}
+/* Revelar ao rolar: sem deslocamento lateral no celular (evita largura extra) */
+@media (max-width:959px){
+ .js .rv.esq,.js .rv.dir{translate:0 34px}
+ .js .rv.vis{translate:0 0}
+}
+
+/* ---------- Dispositivos sem mouse: sem tilt, spotlight ou brilho de hover ---------- */
+@media (hover:none){
+ .tilt{transform:none!important;transform-style:flat;will-change:auto}
+ .svcs,.galeria,.avs{perspective:none}
+ .spot::before,.spot .brd,.btn::before,.btn::after,.ico::after,.pc .shot::after{display:none}
+ .proj .lupa{opacity:1;transform:none}
+ .btn:hover,.btn-aco:hover{box-shadow:none}
+ .hero-img img,.proj-abrir img{will-change:auto}
+}
+
+/* ---------- Lightbox em tela cheia no celular ---------- */
+@media (max-width:760px){
+ .lightbox{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;margin:0;padding:3.8rem .5rem 1rem}
+ .lightbox[open]{display:flex;flex-direction:column;align-items:center;justify-content:center}
+ .lb-quadro{width:100%;max-height:calc(100vh - 9rem);max-height:calc(100dvh - 9rem)}
+ .lightbox img{max-height:calc(100vh - 9rem);max-height:calc(100dvh - 9rem)}
+ .lb-fechar{top:.7rem;right:.7rem;width:var(--alvo);height:var(--alvo);font-size:2rem}
+ .lb-nav{top:50%;translate:0 -50%;width:44px;height:60px}
+ .lb-prev{left:.15rem}.lb-next{right:.15rem}
+ .lb-cap{font-size:1.2rem;padding-inline:.5rem}
+}
+.lightbox img.zoom{touch-action:none}
+/* Botão de fechar dentro do quadro em qualquer tamanho (antes ficava acima do diálogo e saía da tela em janelas baixas) */
+.lb-fechar{top:.6rem;right:.6rem;width:var(--alvo-min);height:var(--alvo-min);z-index:6;font-size:1.9rem;box-shadow:0 2px 12px rgba(0,0,0,.6)}
+
+/* ---------- Simulador: pré-visualização fixa enquanto mexe nos controles ---------- */
+@media (max-width:899px){
+ .sim-grid{display:block}
+ .sim-ctrl{margin-top:1.3rem}
+ .sim-hud{grid-template-columns:minmax(0,7rem) minmax(0,1fr);align-items:center;gap:.5rem 1rem;padding:.6rem 1rem .7rem}
+ .sim-hud .shift{grid-column:1/-1}
+ #tac{width:100%}
+ .med{grid-template-columns:3.9rem minmax(0,1fr) 1.8rem;gap:.45rem;font-size:var(--fs-small)}
+ .sim-fluxo{min-height:0;padding:.6rem 1rem;font-size:var(--fs-small);line-height:1.45}
+ .sim-ctrl .sim-fluxo{margin:0;border:0;border-left:4px solid var(--amarelo);background:var(--grafite)}
+}
+@media (max-width:899px) and (min-height:660px){
+ .sim-palco{position:sticky;top:calc(var(--topo-h) - 2px);z-index:20}
+ .sim-ctrl .grp,.sim-ctrl .acoes,.sim-ctrl .som-op,.sim-ctrl .sim-res{scroll-margin-top:calc(var(--topo-h) + var(--palco-h,270px) + 14px)}
+}
+@media (max-width:420px){.shift i{width:auto;flex:1}}

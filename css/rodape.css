@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Rodapé — oficina de alta performance: carbono, aço escovado, LEDs de giro.
+   Mobile primeiro: 1 coluna (links em 2) · 600 (2 colunas) · 1060 (4 colunas).
+   Usa as variáveis de style.css; o eixo de margem é o mesmo das seções (--pad-x).
+   ========================================================================== */
+.rodape{position:relative;isolation:isolate;overflow:hidden;padding:0 var(--pad-x) calc(1.4rem + env(safe-area-inset-bottom,0px));
+ background:var(--carbono);background-color:#08090a;border-top:3px solid transparent;border-image:var(--aco-grad) 1;color:var(--aco)}
+/* Marca d'água e brilho de fundo */
+.rodape::before{content:"LOBÃO";position:absolute;left:50%;bottom:-.2em;translate:-50% 0;z-index:-1;pointer-events:none;white-space:nowrap;
+ font:800 italic clamp(6rem,27vw,22rem)/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(196,201,207,.08)}
+.rodape::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 0 0,rgba(247,198,0,.09),transparent 70%),radial-gradient(50% 35% at 100% 100%,rgba(29,59,49,.5),transparent 70%)}
+.rodape a{-webkit-tap-highlight-color:transparent}
+
+/* Luzes de troca de marcha (decorativas) */
+.rd-led{display:flex;gap:4px;padding-top:1.5rem}
+.rd-led i{flex:1;height:8px;border-radius:2px;background:#1b1f23;--c:#3ddc84;animation:rdLed 5.2s ease-in-out infinite;animation-delay:calc(var(--i)*.11s)}
+.rd-led i:nth-child(n+10){--c:#f7c600}.rd-led i:nth-child(n+14){--c:#ff3b30}
+@keyframes rdLed{0%,64%,100%{background:#1b1f23;box-shadow:none}10%,42%{background:var(--c);box-shadow:0 0 10px var(--c)}}
+
+/* Faixa de chamada */
+.rd-cta{display:grid;gap:1.4rem;margin-top:1.5rem;padding:clamp(1.3rem,4vw,2.2rem);border:1px solid var(--linha);border-left:4px solid var(--amarelo);
+ background:radial-gradient(80% 140% at 100% 0,rgba(247,198,0,.15),transparent 60%),linear-gradient(#14171a,#0d0f11);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.rd-cta .eyebrow{margin-bottom:.6rem}
+.rd-cta-t{margin:0 0 .5rem;font:800 clamp(1.9rem,6vw,3.1rem)/1.05 "Barlow Condensed","Arial Narrow",sans-serif;font-style:italic;text-transform:uppercase;color:var(--txt)}
+.rd-cta-txt p:last-child{color:var(--aco);max-width:40rem}
+.rd-cta-b{display:flex;flex-direction:column;gap:.9rem}
+.rd-cta-b .btn{width:100%;min-height:52px;display:inline-flex;align-items:center;justify-content:center}
+
+/* Grade principal (áreas nomeadas) */
+.rd-grid{display:grid;gap:2rem 1.4rem;margin-top:clamp(2rem,5vw,3.2rem);grid-template-columns:repeat(2,minmax(0,1fr));
+ grid-template-areas:"marca marca" "nav serv" "horas horas"}
+.rd-marca{grid-area:marca}.rd-nav{grid-area:nav}.rd-serv{grid-area:serv}.rd-horas{grid-area:horas}
+.rd-col{min-width:0}
+.rd-h{display:flex;align-items:center;gap:.6rem;margin:0 0 1rem;font:600 var(--fs-label)/1.3 var(--mono);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--amarelo)}
+.rd-h::before{content:"";flex:none;width:18px;height:2px;background:var(--amarelo);box-shadow:0 0 10px rgba(247,198,0,.7)}
+
+/* Marca + ícones interativos */
+.rd-marca .marca{font-size:2.1rem;display:inline-grid}
+.rd-marca>p{margin:1rem 0 1.3rem;max-width:36ch;color:var(--aco)}
+.rd-redes{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;max-width:30rem}
+.rd-ico{position:relative;overflow:hidden;display:grid;justify-items:center;align-content:center;gap:.3rem;min-height:92px;padding:.8rem .5rem;text-align:center;text-decoration:none;color:var(--txt);
+ background:linear-gradient(#171a1d,#0e1012);border:1px solid #343a40;transition:transform .22s var(--ease),border-color .2s,box-shadow .2s}
+.rd-ico svg{width:40px;height:40px;padding:9px;border-radius:50%;color:var(--amarelo);background:rgba(247,198,0,.1);border:1px solid rgba(247,198,0,.35);transition:transform .45s var(--ease),background .2s,color .2s,border-color .2s}
+.rd-ico b{font:800 1.1rem/1 "Barlow Condensed","Arial Narrow",sans-serif;font-style:italic;text-transform:uppercase}
+.rd-ico small{display:none;font:600 .68rem/1.25 var(--mono);letter-spacing:.04em;color:var(--aco-2);overflow-wrap:anywhere}
+.rd-ico:hover,.rd-ico:focus-visible{transform:translateY(-3px);border-color:var(--amarelo);box-shadow:0 12px 26px rgba(0,0,0,.5),0 0 0 1px var(--amarelo)}
+.rd-ico:hover svg,.rd-ico:focus-visible svg{transform:rotate(-12deg) scale(1.12);background:var(--amarelo);color:#111;border-color:var(--amarelo)}
+.rd-ico.wa:hover svg,.rd-ico.wa:focus-visible svg{background:var(--wa);border-color:var(--wa);color:#fff}
+.rd-ico.ig:hover svg,.rd-ico.ig:focus-visible svg{background:linear-gradient(45deg,#feda75,#fa7e1e 30%,#d62976 62%,#4f5bd5);border-color:transparent;color:#fff}
+.rd-ico:active{transform:scale(.97)}
+
+/* Listas de links */
+.rd-links{list-style:none;padding:0;display:grid}
+.rd-links a{display:flex;align-items:center;gap:.6rem;min-height:46px;padding:.3rem 0;text-decoration:none;color:var(--aco);border-bottom:1px solid rgba(43,47,51,.8);transition:color .2s,padding-left .25s var(--ease)}
+.rd-links a::before{content:"";flex:none;width:7px;height:7px;border-top:2px solid var(--amarelo);border-right:2px solid var(--amarelo);rotate:45deg;transition:translate .25s var(--ease)}
+.rd-links a:hover,.rd-links a:focus-visible{color:var(--txt);padding-left:.25rem}
+.rd-links a:hover::before,.rd-links a:focus-visible::before{translate:3px 0}
+
+/* Horários */
+.rd-card{padding:1.1rem;background:linear-gradient(#171a1d,#0e1012);border:1px solid #343a40;border-top:3px solid var(--amarelo)}
+.rd-status{display:flex;align-items:center;gap:.65rem;margin:0 0 .9rem;padding:.65rem .8rem;font:600 var(--fs-small)/1.35 var(--mono);color:var(--txt);background:rgba(0,0,0,.4);border:1px solid var(--linha)}
+.rd-status i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--aco-2)}
+.rd-status.aberto i{background:#3ddc84;animation:rdPulso 2s ease-out infinite}
+.rd-status.fechado i{background:#ff3b30;box-shadow:0 0 10px #ff3b30}
+@keyframes rdPulso{0%{box-shadow:0 0 0 0 rgba(61,220,132,.65)}70%,100%{box-shadow:0 0 0 10px rgba(61,220,132,0)}}
+.rd-tab{list-style:none;padding:0;display:grid}
+.rd-tab li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.7rem 0;border-bottom:1px dashed #343a40;font-size:var(--fs-sm);color:var(--aco)}
+.rd-tab li:last-child{border-bottom:0}
+.rd-tab b{font-weight:600;color:var(--txt);white-space:nowrap}
+.rd-tab li.hoje{color:var(--txt)}
+.rd-tab li.hoje span::after{content:"hoje";margin-left:.55rem;padding:.12rem .4rem;font:700 .62rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;background:var(--amarelo);color:#111;vertical-align:.12em}
+.rd-nota{margin:.8rem 0 0;font-size:var(--fs-small);line-height:1.5;color:var(--aco-2)}
+
+/* Onde estamos + mapa */
+.rd-onde{display:grid;gap:1.4rem;margin-top:clamp(2rem,5vw,3rem)}
+.rd-end address{font-style:normal;font-size:1.12rem;line-height:1.55;color:var(--txt);margin-bottom:1.1rem}
+.rd-bts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.rd-bts>:last-child:nth-child(odd){grid-column:1/-1}
+.rd-bt{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;padding:.5rem .7rem;font:600 .8rem/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--txt);
+ background:linear-gradient(#171a1d,#0e1012);border:1px solid #343a40;cursor:pointer;transition:border-color .2s,transform .2s var(--ease),background .2s,color .2s}
+.rd-bt svg{flex:none;width:22px;height:22px;color:var(--amarelo);transition:transform .35s var(--ease)}
+.rd-bt:hover,.rd-bt:focus-visible{border-color:var(--amarelo);transform:translateY(-2px)}
+.rd-bt:hover svg{transform:scale(1.15) rotate(-6deg)}
+.rd-bt:active{transform:scale(.97)}
+.rd-bt.feito{background:var(--amarelo);border-color:var(--amarelo);color:#111}.rd-bt.feito svg{color:#111}
+.rd-mapa{position:relative;min-height:300px;overflow:hidden;background:#0b0c0d;border:1px solid var(--linha)}
+.rd-mapa::after{content:"";position:absolute;inset:.55rem;z-index:3;pointer-events:none;--hc:var(--amarelo);--hl:16px;--hw:2px;
+ background:linear-gradient(var(--hc),var(--hc)) left top/var(--hl) var(--hw) no-repeat,linear-gradient(var(--hc),var(--hc)) left top/var(--hw) var(--hl) no-repeat,linear-gradient(var(--hc),var(--hc)) right top/var(--hl) var(--hw) no-repeat,linear-gradient(var(--hc),var(--hc)) right top/var(--hw) var(--hl) no-repeat,linear-gradient(var(--hc),var(--hc)) left bottom/var(--hl) var(--hw) no-repeat,linear-gradient(var(--hc),var(--hc)) left bottom/var(--hw) var(--hl) no-repeat,linear-gradient(var(--hc),var(--hc)) right bottom/var(--hl) var(--hw) no-repeat,linear-gradient(var(--hc),var(--hc)) right bottom/var(--hw) var(--hl) no-repeat}
+.rd-mapa iframe{display:block;width:100%;height:100%;min-height:300px;border:0;filter:grayscale(1) invert(.9) contrast(.9);pointer-events:none}
+.rd-mapa.ativo iframe{pointer-events:auto}
+.rd-mapa-tap{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:0;border:0;background:rgba(8,9,10,.28);cursor:pointer}
+.rd-mapa-tap span{padding:.75rem 1.1rem;font:700 .78rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#111;background:var(--amarelo);box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.rd-mapa-tap[hidden]{display:none}
+
+/* Barra final */
+.rd-fim{display:grid;gap:.9rem;margin-top:clamp(2rem,5vw,3rem);padding-top:1.3rem;border-top:1px solid var(--linha)}
+.rd-fim p{margin:0;font-size:var(--fs-small);line-height:1.5;color:var(--aco-2)}
+.rd-topo{position:relative;overflow:hidden;justify-self:start;display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:.5rem 1rem .5rem .8rem;font:600 .8rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--txt);border:1px solid #3a3f45;background:rgba(21,24,27,.8);transition:border-color .2s,background .2s,color .2s}
+.rd-topo svg{width:22px;height:22px;color:var(--amarelo);transition:transform .3s var(--ease)}
+.rd-topo:hover,.rd-topo:focus-visible{border-color:var(--amarelo);background:var(--amarelo);color:#111}
+.rd-topo:hover svg{color:#111;transform:translateY(-3px)}
+
+/* ---------- ≥ 600: duas colunas ---------- */
+@media (min-width:600px){
+ .rd-cta-b{flex-direction:row;flex-wrap:wrap}.rd-cta-b .btn{width:auto;flex:1 1 14rem}
+ .rd-grid{grid-template-areas:"marca horas" "nav serv"}
+ .rd-bts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rd-fim{grid-template-columns:1fr auto;align-items:center}
+ .rd-fim .rd-peq{grid-column:1}.rd-fim .rd-topo{grid-column:2;grid-row:1/3}
+}
+@media (min-width:700px){.rd-ico small{display:block}.rd-ico{min-height:104px}}
+/* ---------- ≥ 900: chamada em linha, endereço ao lado do mapa ---------- */
+@media (min-width:900px){
+ .rd-cta{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2rem}
+ .rd-cta-b{flex-direction:column;min-width:17rem}
+ .rd-onde{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:2rem;align-items:stretch}
+ .rd-mapa,.rd-mapa iframe{min-height:340px}
+}
+/* ---------- ≥ 1060: quatro colunas ---------- */
+@media (min-width:1060px){
+ .rd-grid{grid-template-columns:1.5fr .8fr .9fr 1.3fr;grid-template-areas:"marca nav serv horas";gap:2rem clamp(1.5rem,3vw,3rem)}
+ .rd-cta-b{flex-direction:row;min-width:0}
+}
+@media (min-width:1200px){.rd-cta-b .btn{white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){
+ .rd-led i{animation:none;background:var(--c);opacity:.28}.rd-status.aberto i{animation:none}
+ .rd-ico,.rd-bt,.rd-links a,.rd-topo{transition:none}
+}
